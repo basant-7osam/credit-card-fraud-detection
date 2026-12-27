@@ -210,8 +210,8 @@ credit card fraud detection/
 Clone the repository:
 
 ```bash
-git clone https://github.com/basant-7osam/credit-card-fraud-detection
-cd "credit card fraud detection"
+git clone https://github.com/basant-7osam/credit-card-fraud-detection.git
+cd credit-card-fraud-detection
 ```
 
 Create a virtual environment:
