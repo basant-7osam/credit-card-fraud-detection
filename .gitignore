@@ -11,3 +11,9 @@ models/*
 !models/optimized/
 models/optimized/*
 !models/optimized/tuned_random_forest_random_oversampling.joblib
+
+# Include small dataset split metadata files
+!data/processed/splits/
+data/processed/splits/*
+!data/processed/splits/split_metadata.json
+!data/processed/splits/split_summary.csv
