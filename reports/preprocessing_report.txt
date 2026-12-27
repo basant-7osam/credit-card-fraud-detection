@@ -1,0 +1,52 @@
+
+CREDIT CARD FRAUD DETECTION
+PHASE 6 - PREPROCESSING REPORT
+============================================================
+
+Dataset:
+Training Rows: 199,391
+Validation Rows: 42,688
+Testing Rows: 42,728
+Input Features: 30
+
+Feature Engineering:
+Amount Transformation: log1p
+Other Features: No additional transformation
+
+Preprocessing Pipelines:
+
+1. StandardScaler Pipeline
+   - Time: StandardScaler
+   - Amount: log1p + StandardScaler
+   - V1-V28: StandardScaler
+   - Fitted on: Training only
+
+2. RobustScaler Pipeline
+   - Time: RobustScaler
+   - Amount: log1p + RobustScaler
+   - V1-V28: RobustScaler
+   - Fitted on: Training only
+
+Leakage Verification:
+StandardScaler Parameters Unchanged: True
+RobustScaler Parameters Unchanged: True
+Test Features Unchanged: True
+Validation Target Alignment: True
+Test Target Alignment: True
+
+Training Processed Shape: (199391, 30)
+Validation Processed Shape: (42688, 30)
+Robust Training Shape: (199391, 30)
+Robust Validation Shape: (42688, 30)
+
+Test Set:
+Not transformed or used for preprocessing fitting.
+
+Conclusion:
+Both preprocessing pipelines were fitted using training data only.
+Validation data was transformed without refitting.
+Test data remains untouched.
+
+============================================================
+END OF REPORT
+============================================================

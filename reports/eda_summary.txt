@@ -1,0 +1,105 @@
+
+CREDIT CARD FRAUD DETECTION
+PHASE 4 - EXPLORATORY DATA ANALYSIS REPORT
+==================================================
+
+1. DATASET OVERVIEW
+--------------------------------------------------
+Total Transactions: 284,807
+Input Features: 30
+Target Variable: Class
+Legitimate Transactions: 284,315
+Fraudulent Transactions: 492
+Fraud Percentage: 0.172749%
+Class Imbalance Ratio: 577.88:1
+
+2. TARGET DISTRIBUTION
+--------------------------------------------------
+The dataset exhibits severe class imbalance.
+Fraudulent transactions represent only a very small
+proportion of the total observations.
+
+3. PCA FEATURES DISTRIBUTION
+--------------------------------------------------
+The PCA-transformed features have different spreads,
+skewness, and tail behaviors.
+Not all features follow a normal distribution.
+
+4. TIME ANALYSIS
+--------------------------------------------------
+Minimum Time: 0.0
+Maximum Time: 172792.0
+Observation Period: 48.00 hours
+Unique Time Values: 124,592
+
+Time represents elapsed seconds rather than actual
+clock time. The observation period is limited to 48 hours.
+
+5. AMOUNT ANALYSIS
+--------------------------------------------------
+Mean: 88.3496
+Median: 22.0000
+Maximum: 25691.16
+Skewness: 16.9777
+Zero Amount Transactions: 1,825
+
+Amount exhibits strong right skewness and heavy tails.
+
+6. TOP 10 FEATURES BY ABSOLUTE TARGET CORRELATION
+--------------------------------------------------
+1. V17: 0.3265
+2. V14: 0.3025
+3. V12: 0.2606
+4. V10: 0.2169
+5. V16: 0.1965
+6. V3: 0.1930
+7. V7: 0.1873
+8. V11: 0.1549
+9. V4: 0.1334
+10. V18: 0.1115
+
+7. STATISTICAL COMPARISON
+--------------------------------------------------
+Test: Mann-Whitney U
+Multiple Testing Correction: Benjamini-Hochberg FDR
+Features Tested: 6
+Statistically Significant Features:
+6
+
+Cliff's Delta:
+V17: Cliff's Delta = -0.6164
+V14: Cliff's Delta = -0.8983
+V12: Cliff's Delta = -0.8741
+V10: Cliff's Delta = -0.8281
+V16: Cliff's Delta = -0.6943
+V3: Cliff's Delta = -0.8241
+
+V14 showed the largest absolute effect size.
+
+8. MODEL DEVELOPMENT IMPLICATIONS
+--------------------------------------------------
+- Use stratified splitting to preserve class proportions.
+- Address class imbalance during model development.
+- Evaluate models using Precision, Recall, F1-score,
+  PR-AUC, and confusion matrices.
+- Do not rely on Accuracy as the primary metric.
+- Fit preprocessing steps using training data only.
+- Investigate feature scaling where required by models.
+- Avoid removing features based only on correlation.
+- Keep the test set isolated from model development.
+
+9. EDA CONCLUSION
+--------------------------------------------------
+EDA revealed severe class imbalance, non-normal feature
+distributions, strong Amount skewness, and meaningful
+differences between fraud and legitimate transactions.
+
+These findings will guide data splitting, preprocessing,
+model selection, and evaluation.
+
+No features were removed during EDA.
+No resampling or model training was performed.
+
+==================================================
+END OF REPORT
+==================================================

@@ -1,0 +1,23 @@
+
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+COPY docker/requirements-api.txt ./requirements.txt
+
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --no-deps --force-reinstall uvicorn==0.58.0 \
+    && python -c "import uvicorn.main; assert callable(uvicorn.main.main); print('Uvicorn installation verified')"
+
+COPY app/api/ ./app/api/
+COPY src/ ./src/
+COPY configs/ ./configs/
+COPY models/optimized/tuned_random_forest_random_oversampling.joblib ./models/optimized/
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

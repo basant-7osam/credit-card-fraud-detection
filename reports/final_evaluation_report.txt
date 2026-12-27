@@ -1,0 +1,173 @@
+
+================================================================================
+CREDIT CARD FRAUD DETECTION
+FINAL EVALUATION AND EXPLAINABILITY REPORT
+================================================================================
+
+PROJECT OVERVIEW
+----------------
+
+Problem Type: Supervised Binary Classification
+Target Variable: Class
+Class 0: Legitimate Transaction
+Class 1: Fraudulent Transaction
+
+Original Dataset:
+- Total Transactions: 284,807
+- Input Features: 30
+- Legitimate Transactions: 284,315
+- Fraudulent Transactions: 492
+- Fraud Percentage: 0.172749%
+
+DATA SPLITTING
+--------------
+
+Training Set: 199,391 transactions
+Validation Set: 42,688 transactions
+Testing Set: 42,728 transactions
+
+Test Class Distribution:
+- Legitimate: 42,656
+- Fraud: 72
+
+FINAL MODEL
+-----------
+
+Selected Model: Tuned Random Forest + Random Oversampling
+Decision Threshold: 0.32
+
+The model and threshold were selected using validation data.
+The test set was reserved for final evaluation.
+
+FINAL TEST PERFORMANCE
+----------------------
+
+Precision: 0.826087
+Recall:    0.791667
+F1-Score:  0.808511
+PR-AUC:    0.810304
+ROC-AUC:   0.942025
+
+CONFUSION MATRIX
+----------------
+
+True Negatives:  42644
+False Positives: 12
+False Negatives: 15
+True Positives:  57
+
+Interpretation:
+- 57 out of 72 fraudulent transactions were detected.
+- 15 fraudulent transactions were missed.
+- 12 legitimate transactions were incorrectly flagged as fraud.
+- Fraud Recall: approximately 79.17%.
+- Fraud Precision: approximately 82.61%.
+
+VALIDATION VS TEST COMPARISON
+-----------------------------
+
+Metric                  Validation       Test
+------------------------------------------------
+Precision               0.951613       0.826087
+Recall                  0.808219       0.791667
+F1-Score                0.874074       0.808511
+PR-AUC                  0.848910       0.810304
+ROC-AUC                 0.942590       0.942025
+
+The test results show lower Precision and F1-Score than validation,
+while Recall remains relatively close.
+
+ROC-AUC remained nearly unchanged, while PR-AUC decreased.
+This indicates weaker precision-recall performance on the test set.
+
+FEATURE IMPORTANCE
+------------------
+
+The final Random Forest classifier's impurity-based feature
+importance was extracted.
+
+Top 10 Features:
+ Rank Feature  Importance
+    1     V15    0.211637
+    2     V13    0.139262
+    3     V11    0.094152
+    4      V5    0.090713
+    5     V18    0.073413
+    6     V12    0.062802
+    7      V4    0.047564
+    8      V8    0.031519
+    9     V17    0.025178
+   10      V3    0.022917
+
+These values represent relative contributions to tree impurity
+reduction and should not be interpreted as causal effects.
+
+SHAP EXPLAINABILITY
+-------------------
+
+SHAP TreeExplainer was used to explain the final Random Forest model.
+
+Explained Transactions: 300
+Number of Features: 30
+
+Top 10 Features by Mean Absolute SHAP:
+ Rank Feature  Mean_Absolute_SHAP
+    1     V15            0.098543
+    2     V13            0.070245
+    3     V11            0.055616
+    4      V5            0.048983
+    5     V18            0.040479
+    6      V4            0.036329
+    7     V12            0.029858
+    8     V17            0.022169
+    9      V8            0.014042
+   10     V10            0.010549
+
+SHAP Additivity Verification:
+Maximum Absolute Difference: 8.049116928532e-15
+
+The reconstructed SHAP outputs matched the model's predicted
+fraud probabilities within floating-point numerical precision.
+
+Positive SHAP values increase the predicted Fraud probability,
+while negative SHAP values decrease it.
+
+SHAP explains model behavior and does not establish causality.
+
+LIMITATIONS
+-----------
+
+1. The dataset is highly imbalanced.
+2. The test set contains only 72 fraudulent transactions.
+3. Evaluation metrics may be affected by the relatively small
+   number of positive test cases.
+4. V1-V28 are PCA-transformed features with no directly available
+   original financial interpretation.
+5. Feature importance and SHAP values describe model behavior,
+   not causal relationships.
+6. The selected threshold was optimized on validation data and
+   was not adjusted using test results.
+
+FINAL CONCLUSION
+----------------
+
+The final Tuned Random Forest model with Random Oversampling
+achieved a test Recall of approximately 79.17%, detecting 57
+of the 72 fraudulent transactions.
+
+It achieved a Precision of approximately 82.61% and an F1-Score
+of approximately 80.85%, with 12 false alarms and 15 missed
+fraudulent transactions.
+
+The model also achieved a PR-AUC of 0.810304 and ROC-AUC
+of 0.942025.
+
+Feature Importance and SHAP analyses provided complementary
+insights into the features influencing the model's predictions.
+
+The model is ready to proceed to the packaging and deployment
+phase, subject to application-level testing and validation.
+
+================================================================================
+END OF REPORT
+================================================================================

@@ -1,0 +1,81 @@
+===========================================================================
+PHASE 9 - CLASS IMBALANCE HANDLING EXPERIMENT REPORT
+===========================================================================
+
+Generated At: 2026-12-26 21:25:52
+Random State: 42
+
+1. DATASET SUMMARY
+---------------------------------------------------------------------------
+Training Samples: 199,391
+Validation Samples: 42,688
+Testing Samples: 42,728
+Training Legitimate Transactions: 199,044
+Training Fraud Transactions: 347
+Training Imbalance Ratio: 573.61:1
+
+2. EXPERIMENTS
+---------------------------------------------------------------------------
+Total Experiments Compared: 17
+Class Weighting Experiments: 3
+Random Oversampling Experiments: 2
+SMOTE Experiments: 2
+Borderline-SMOTE Experiments: 2
+
+3. BEST RESULTS
+---------------------------------------------------------------------------
+Best PR-AUC: Extra Trees + Borderline-SMOTE
+PR-AUC: 0.856336
+
+Best Recall: Weighted Logistic Regression
+Recall: 0.890411
+
+Best F1-Score: Extra Trees + SMOTE
+F1-Score: 0.878788
+
+Best Precision: Extra Trees + Borderline-SMOTE
+Precision: 1.000000
+
+4. TOP 5 MODELS BY PR-AUC
+---------------------------------------------------------------------------
+1. Extra Trees + Borderline-SMOTE | Precision=1.000000 | Recall=0.753425 | F1=0.859375 | PR-AUC=0.856336
+2. Random Forest + Random Oversampling | Precision=0.964286 | Recall=0.739726 | F1=0.837209 | PR-AUC=0.852253
+3. Weighted Random Forest | Precision=0.964286 | Recall=0.739726 | F1=0.837209 | PR-AUC=0.851289
+4. Extra Trees + SMOTE | Precision=0.983051 | Recall=0.794521 | F1=0.878788 | PR-AUC=0.848713
+5. Random Forest + Borderline-SMOTE | Precision=0.981481 | Recall=0.726027 | F1=0.834646 | PR-AUC=0.843995
+
+5. IMPORTANT OBSERVATIONS
+---------------------------------------------------------------------------
+- Class imbalance handling changed the Precision-Recall trade-off.
+- Extra Trees + Borderline-SMOTE achieved the highest PR-AUC.
+- Extra Trees + SMOTE achieved the highest Recall and F1-Score.
+- Model selection must consider the operational cost of false positives
+  and false negatives, not PR-AUC alone.
+
+6. METHODOLOGICAL NOTES
+---------------------------------------------------------------------------
+- Resampling was applied to training data only through imbalanced-learn pipelines.
+- Validation data was not resampled.
+- The test set remains locked and was not used for model selection.
+- Phase 8 baseline models and Phase 9 pipelines use different preprocessing
+  setups; therefore, comparisons do not isolate the effect of resampling alone.
+- Validation contains only 73 fraud cases, so metric estimates may be sensitive
+  to a small number of changed predictions.
+
+7. SAVED ARTIFACTS
+---------------------------------------------------------------------------
+Models: models/imbalance/
+Metadata: models/imbalance/imbalance_models_metadata.json
+Comparison: reports/metrics/class_imbalance_comparison.csv
+Figures:
+  - reports/figures/model_evaluation/class_imbalance_pr_auc.png
+  - reports/figures/model_evaluation/class_imbalance_precision_recall.png
+
+8. PHASE STATUS
+---------------------------------------------------------------------------
+Phase 9 completed successfully.
+No final model selected yet.
+Next: Phase 10 - Hyperparameter & Threshold Optimization.
+Final evaluation will be performed on the locked test set in Phase 11.
+
+===========================================================================

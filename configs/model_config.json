@@ -1,0 +1,75 @@
+{
+    "project_name": "Credit Card Fraud Detection",
+    "model": {
+        "name": "Tuned Random Forest + Random Oversampling",
+        "artifact_path": "models/optimized/tuned_random_forest_random_oversampling.joblib",
+        "framework": "scikit-learn",
+        "artifact_format": "joblib"
+    },
+    "prediction": {
+        "threshold": 0.32,
+        "positive_class": 1,
+        "negative_class": 0,
+        "positive_label": "Fraudulent",
+        "negative_label": "Legitimate",
+        "probability_column": 1
+    },
+    "input_schema": {
+        "feature_count": 30,
+        "features": [
+            "Time",
+            "V1",
+            "V2",
+            "V3",
+            "V4",
+            "V5",
+            "V6",
+            "V7",
+            "V8",
+            "V9",
+            "V10",
+            "V11",
+            "V12",
+            "V13",
+            "V14",
+            "V15",
+            "V16",
+            "V17",
+            "V18",
+            "V19",
+            "V20",
+            "V21",
+            "V22",
+            "V23",
+            "V24",
+            "V25",
+            "V26",
+            "V27",
+            "V28",
+            "Amount"
+        ],
+        "data_type": "numeric",
+        "missing_values_allowed": false,
+        "infinite_values_allowed": false
+    },
+    "preprocessing": {
+        "included_in_model_pipeline": true,
+        "time": "StandardScaler",
+        "amount": "log1p followed by StandardScaler",
+        "pca_features": "StandardScaler",
+        "apply_external_preprocessing": false
+    },
+    "final_test_metrics": {
+        "precision": 0.826087,
+        "recall": 0.791667,
+        "f1_score": 0.808511,
+        "pr_auc": 0.810304,
+        "roc_auc": 0.942025,
+        "true_negatives": 42644,
+        "false_positives": 12,
+        "false_negatives": 15,
+        "true_positives": 57
+    },
+    "configuration_version": "1.0",
+    "created_at_utc": "2026-12-27T16:56:38.526072+00:00"
+}

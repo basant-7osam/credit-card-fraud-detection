@@ -1,0 +1,39 @@
+
+CREDIT CARD FRAUD DETECTION
+PHASE 5 - DATA SPLITTING REPORT
+==================================================
+
+Splitting Strategy:
+Stratified Duplicate-Group Splitting
+
+Random State: 42
+
+Original Dataset:
+Total Transactions: 284,807
+Input Features: 30
+
+Split Summary:
+     Split   Rows  Percentage  Legitimate  Fraud  Fraud_Percentage
+  Training 199391   70.009164      199044    347          0.174030
+Validation  42688   14.988396       42615     73          0.171008
+   Testing  42728   15.002440       42656     72          0.168508
+
+Duplicate Audit:
+Unique Feature Groups: 283,726
+Duplicate Groups: 773
+Additional Duplicate Rows: 1,081
+Conflicting Target Groups: 0
+
+Leakage Verification:
+Train-Val Group Overlap: 0
+Train-Test Group Overlap: 0
+Val-Test Group Overlap: 0
+Missing Transactions: 0
+Overlapping Transactions: 0
+
+All transactions were assigned exactly once.
+No duplicate groups were shared across splits.
+
+==================================================
+END OF REPORT
+==================================================

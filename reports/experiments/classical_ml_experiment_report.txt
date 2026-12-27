@@ -1,0 +1,73 @@
+===========================================================================
+CLASSICAL MACHINE LEARNING EXPERIMENT REPORT
+===========================================================================
+
+Generated: 2026-12-26 21:07:07
+
+1. DATASET INFORMATION
+---------------------------------------------------------------------------
+Training samples: 199,391
+Validation samples: 42,688
+Testing samples: 42,728
+Input features: 30
+Training fraud cases: 347
+Validation fraud cases: 73
+
+2. EXPERIMENT CONFIGURATION
+---------------------------------------------------------------------------
+Evaluation set: Validation
+Classification threshold: 0.50 (default)
+Class weighting: Not applied
+Resampling: Not applied
+Test set: Kept untouched
+Primary comparison metric: PR-AUC
+Additional metrics: Precision, Recall, F1-score, ROC-AUC
+
+3. CLASSICAL ML MODELS COMPARISON
+---------------------------------------------------------------------------
+               Model  Precision   Recall  F1_Score   PR_AUC  ROC_AUC    TN  FP  FN  TP  Training_Time_Seconds  Prediction_Time_Seconds
+         Extra Trees   1.000000 0.753425  0.859375 0.825727 0.936360 42615   0  18  55              16.380512                 0.482041
+       Random Forest   0.982143 0.753425  0.852713 0.824142 0.936379 42614   1  18  55                    NaN                      NaN
+             XGBoost   0.946429 0.726027  0.821705 0.816265 0.974839 42612   3  20  53               2.913487                 0.055996
+ Logistic Regression   0.840909 0.506849  0.632479 0.710474 0.967280 42608   7  36  37                    NaN                      NaN
+HistGradientBoosting   0.549451 0.684932  0.609756 0.631625 0.791640 42574  41  23  50               0.999973                 0.026092
+   Gradient Boosting   0.893617 0.575342  0.700000 0.597800 0.773583 42610   5  31  42             280.755247                 0.156599
+       Decision Tree   0.794118 0.739726  0.765957 0.587875 0.869699 42601  14  19  54                    NaN                      NaN
+    Dummy Classifier   0.000000 0.000000  0.000000 0.001710 0.500000 42615   0  73   0                    NaN                      NaN
+
+4. CURRENT BEST MODEL
+---------------------------------------------------------------------------
+Model: Extra Trees
+Precision: 1.000000
+Recall: 0.753425
+F1-score: 0.859375
+PR-AUC: 0.825727
+ROC-AUC: 0.936360
+
+5. TOP THREE MODELS
+---------------------------------------------------------------------------
+1. Extra Trees | PR-AUC: 0.825727
+2. Random Forest | PR-AUC: 0.824142
+3. XGBoost | PR-AUC: 0.816265
+
+6. SAVED MODEL ARTIFACTS
+---------------------------------------------------------------------------
+Baseline models: ../models/baseline/
+Additional classical models: ../models/classical/
+
+7. SAVED VISUALIZATIONS
+---------------------------------------------------------------------------
+../reports/figures/model_evaluation/classical_models_pr_auc.png
+../reports/figures/model_evaluation/classical_models_training_time.png
+
+8. EXPERIMENT CONCLUSION
+---------------------------------------------------------------------------
+Extra Trees currently has the highest validation PR-AUC.
+Random Forest and XGBoost are also strong candidate models.
+No final model has been selected at this stage.
+Class imbalance handling and threshold optimization remain pending.
+The test set must remain untouched until final evaluation.
+
+===========================================================================
+END OF REPORT
+===========================================================================

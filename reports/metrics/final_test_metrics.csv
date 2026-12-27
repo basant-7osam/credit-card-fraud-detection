@@ -1,0 +1,2 @@
+Model,Threshold,Precision,Recall,F1_Score,PR_AUC,ROC_AUC,TN,FP,FN,TP
+Tuned Random Forest + Random Oversampling,0.32,0.826087,0.791667,0.808511,0.810304,0.942025,42644,12,15,57

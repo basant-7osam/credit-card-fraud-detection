@@ -1,0 +1,44 @@
+
+CREDIT CARD FRAUD DETECTION
+PHASE 7 - BASELINE EXPERIMENT REPORT
+============================================================
+
+Dataset:
+Training Transactions: 199,391
+Validation Transactions: 42,688
+Input Features: 30
+
+Models Evaluated:
+1. Dummy Classifier
+2. Logistic Regression
+3. Decision Tree
+4. Random Forest
+
+Evaluation Metrics:
+- Precision
+- Recall
+- F1-score
+- Average Precision (PR-AUC)
+- ROC-AUC
+- Confusion Matrix
+
+Best Baseline by PR-AUC:
+Model: Random Forest
+PR-AUC: 0.824142
+Precision: 0.982143
+Recall: 0.753425
+F1-score: 0.852713
+
+Test Set:
+Not used for training, model selection, or evaluation.
+
+Important Notes:
+- No resampling was applied.
+- No class weighting was applied.
+- Default classification threshold was used.
+- All models were evaluated on the same validation set.
+- Final model selection is postponed until later phases.
+
+============================================================
+END OF REPORT
+============================================================
